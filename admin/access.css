@@ -1,0 +1,1028 @@
+/* CV Studio — Access Control 1.1 */
+
+html.cv-access-locked {
+    min-height: 100%;
+    background: #edf3fb !important;
+}
+
+html.cv-access-locked body {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    overflow: auto !important;
+    background: transparent !important;
+}
+
+html.cv-access-locked body > :not(#cv-access) {
+    display: none !important;
+}
+
+#cv-access,
+#cv-access *,
+#cv-access *::before,
+#cv-access *::after,
+#cv-session,
+#cv-session * {
+    box-sizing: border-box;
+}
+
+#cv-access {
+    --a-text: #10233f;
+    --a-muted: #72829a;
+    --a-blue: #2563eb;
+    --a-dark: #0a1931;
+    --a-border: rgba(124, 148, 180, .20);
+
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 44px 24px;
+    overflow: hidden;
+
+    color: var(--a-text);
+    background:
+        radial-gradient(
+            ellipse at 12% 15%,
+            rgba(173, 207, 255, .46),
+            transparent 43%
+        ),
+        radial-gradient(
+            ellipse at 88% 82%,
+            rgba(206, 197, 255, .34),
+            transparent 40%
+        ),
+        linear-gradient(145deg, #f1f6fd, #e9f0fa 55%, #f4f6fc);
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+#cv-access::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(88, 118, 164, .045) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(88, 118, 164, .045) 1px,
+            transparent 1px
+        );
+
+    background-size: 54px 54px;
+    mask-image: radial-gradient(
+        ellipse at center,
+        #000,
+        transparent 85%
+    );
+}
+
+#cv-access .ca-shell {
+    position: relative;
+    width: min(100%, 1020px);
+    animation: ca-enter .65s cubic-bezier(.2,.75,.25,1) both;
+}
+
+#cv-access .ca-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 0 4px;
+}
+
+#cv-access .ca-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#cv-access .ca-brand-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+
+    background: linear-gradient(145deg, #193963, #0a1933);
+    color: white;
+
+    font-size: 15px;
+    font-weight: 750;
+    letter-spacing: -.6px;
+
+    box-shadow:
+        0 8px 20px rgba(17, 42, 81, .16),
+        inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+
+#cv-access .ca-brand-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: -.65px;
+    line-height: 1.25;
+    color: #132844;
+}
+
+#cv-access .ca-brand-subtitle {
+    margin-top: 3px;
+    color: #8090a6;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+#cv-access .ca-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 10px 14px;
+    border: 1px solid rgba(255,255,255,.85);
+    border-radius: 12px;
+
+    background: rgba(255,255,255,.55);
+    color: #496380;
+
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+
+    backdrop-filter: blur(14px);
+
+    transition:
+        transform .2s ease,
+        background .2s ease;
+}
+
+#cv-access .ca-back:hover {
+    transform: translateY(-2px);
+    background: white;
+}
+
+#cv-access svg,
+#cv-session svg {
+    display: block;
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#cv-access .ca-card {
+    display: grid;
+    grid-template-columns: .98fr 1.02fr;
+
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid rgba(255,255,255,.97);
+    border-radius: 32px;
+
+    background: rgba(255,255,255,.72);
+
+    box-shadow:
+        0 35px 100px rgba(40, 68, 113, .12),
+        0 8px 24px rgba(40, 68, 113, .04),
+        inset 0 1px 0 rgba(255,255,255,.9);
+
+    backdrop-filter: blur(36px) saturate(150%);
+    -webkit-backdrop-filter: blur(36px) saturate(150%);
+}
+
+#cv-access .ca-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 540px;
+    margin: 9px;
+    padding: 42px;
+    border-radius: 24px;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(77, 134, 238, .43),
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(70, 108, 185, .21),
+            transparent 55%
+        ),
+        linear-gradient(145deg, #102b50, #08172e 75%);
+}
+
+#cv-access .ca-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 36px 36px;
+    mask-image: linear-gradient(
+        140deg,
+        transparent,
+        black
+    );
+}
+
+#cv-access .ca-orbit {
+    position: absolute;
+    z-index: -1;
+    right: -146px;
+    top: -90px;
+
+    width: 410px;
+    height: 410px;
+
+    border: 1px solid rgba(169,204,255,.16);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 36px rgba(157,194,255,.035),
+        0 0 0 72px rgba(157,194,255,.03),
+        0 0 0 108px rgba(157,194,255,.025);
+
+    animation: ca-orbit 32s linear infinite;
+}
+
+#cv-access .ca-orbit::before {
+    content: "";
+    position: absolute;
+    left: 48px;
+    top: 65px;
+
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #a9d2ff;
+
+    box-shadow:
+        0 0 18px rgba(117,177,255,1),
+        0 0 44px rgba(117,177,255,.7);
+}
+
+#cv-access .ca-orbit::after {
+    content: "";
+    position: absolute;
+    inset: 48px;
+    border: 1px dashed rgba(191,216,255,.17);
+    border-radius: 50%;
+}
+
+#cv-access .ca-private {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+
+    padding: 9px 13px;
+
+    border: 1px solid rgba(183,213,255,.19);
+    border-radius: 100px;
+    background: rgba(255,255,255,.06);
+
+    color: #c2dcff;
+    font-size: 11px;
+    font-weight: 550;
+    letter-spacing: .02em;
+}
+
+#cv-access .ca-private svg {
+    width: 14px;
+    height: 14px;
+}
+
+#cv-access .ca-hero-content {
+    margin: 54px 0 45px;
+}
+
+#cv-access .ca-eyebrow {
+    margin-bottom: 15px;
+    color: #8ebaff;
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+#cv-access .ca-hero-title {
+    margin: 0 0 19px;
+
+    color: #fff;
+    font-size: clamp(34px, 4vw, 47px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.055em;
+}
+
+#cv-access .ca-hero-title span {
+    color: #abcfff;
+}
+
+#cv-access .ca-hero-description {
+    max-width: 320px;
+    margin: 0;
+
+    color: #afc2dd;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.75;
+    letter-spacing: -.01em;
+}
+
+#cv-access .ca-project {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 16px;
+
+    border: 1px solid rgba(187,213,255,.13);
+    border-radius: 17px;
+
+    background: rgba(255,255,255,.055);
+    backdrop-filter: blur(12px);
+}
+
+#cv-access .ca-project-icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+
+    background: rgba(146,188,255,.13);
+    color: #b4d4ff;
+}
+
+#cv-access .ca-project-text {
+    min-width: 0;
+}
+
+#cv-access .ca-project-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #e4efff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+#cv-access .ca-project-label {
+    margin-top: 3px;
+    color: #94abc9;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+#cv-access .ca-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 48px 52px;
+}
+
+#cv-access .ca-lock-icon {
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+    margin-bottom: 24px;
+
+    color: #2865e6;
+    border: 1px solid #d4e4ff;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #f2f7ff, #e2edff);
+}
+
+#cv-access .ca-lock-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+#cv-access .ca-title {
+    margin: 0 0 10px;
+    color: #10233f;
+    font-size: 29px;
+    font-weight: 730;
+    letter-spacing: -.045em;
+    line-height: 1.2;
+}
+
+#cv-access .ca-description {
+    margin: 0 0 28px;
+    color: #73849c;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+#cv-access .ca-field-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+
+    color: #263d5c;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+#cv-access .ca-token-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #2865db;
+    font-size: 11px;
+    font-weight: 550;
+    text-decoration: none;
+}
+
+#cv-access .ca-token-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#cv-access .ca-token-link svg {
+    width: 13px;
+    height: 13px;
+}
+
+#cv-access .ca-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+
+    overflow: hidden;
+    border: 1px solid #dce5f1;
+    border-radius: 14px;
+
+    background: rgba(255,255,255,.92);
+
+    box-shadow:
+        0 2px 4px rgba(45,72,115,.025),
+        inset 0 1px 2px rgba(45,72,115,.025);
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+#cv-access .ca-input-wrap:focus-within {
+    border-color: #76a5f6;
+    box-shadow: 0 0 0 4px rgba(62,125,236,.11);
+}
+
+#cv-access .ca-input-icon {
+    position: absolute;
+    left: 15px;
+    color: #91a2ba;
+}
+
+#cv-access #ca-token {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 53px;
+    margin: 0;
+    padding: 0 46px 0 45px;
+
+    appearance: none;
+    outline: none;
+    border: 0;
+    border-radius: 0;
+
+    color: #172f50;
+    background: transparent;
+
+    font-family:
+        "SFMono-Regular",
+        Consolas,
+        monospace;
+
+    font-size: 13px;
+    line-height: 1.4;
+    box-shadow: none;
+}
+
+#cv-access #ca-token::placeholder {
+    color: #a2b0c4;
+    opacity: 1;
+}
+
+#cv-access .ca-eye {
+    position: absolute;
+    right: 8px;
+
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+    padding: 0;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: transparent;
+    color: #8396b1;
+    cursor: pointer;
+}
+
+#cv-access .ca-eye:hover {
+    color: #2965d8;
+    background: #eef4ff;
+}
+
+#cv-access .ca-submit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 52px;
+
+    margin: 18px 0 0;
+    padding: 12px 18px;
+
+    border: 1px solid rgba(12,76,207,.25);
+    border-radius: 14px;
+
+    color: #fff;
+    background: linear-gradient(135deg, #3678f3, #2259d6);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -.015em;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 22px rgba(37,99,235,.21),
+        inset 0 1px 0 rgba(255,255,255,.22);
+
+    transition:
+        transform .22s ease,
+        box-shadow .22s ease,
+        opacity .22s ease;
+}
+
+#cv-access .ca-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 28px rgba(37,99,235,.29),
+        inset 0 1px 0 rgba(255,255,255,.22);
+}
+
+#cv-access .ca-submit:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+#cv-access .ca-submit:disabled {
+    cursor: wait;
+    opacity: .68;
+}
+
+#cv-access .ca-spinner {
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+
+    border: 2px solid rgba(255,255,255,.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+
+    animation: ca-spinner .7s linear infinite;
+}
+
+#cv-access .ca-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+
+    margin-top: 14px;
+    padding: 13px 14px;
+
+    border: 1px solid #f4d2d5;
+    border-radius: 13px;
+
+    background: #fff1f2;
+    color: #ab3546;
+
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+#cv-access .ca-error[hidden] {
+    display: none !important;
+}
+
+#cv-access .ca-error svg {
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+}
+
+#cv-access .ca-security {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-top: 21px;
+
+    color: #8393ab;
+    font-size: 11.5px;
+    line-height: 1.6;
+}
+
+#cv-access .ca-security svg {
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+    color: #7395bc;
+}
+
+#cv-access .ca-help {
+    margin-top: 22px;
+    padding-top: 19px;
+    border-top: 1px solid #e2e9f3;
+}
+
+#cv-access .ca-help summary {
+    color: #4d6687;
+    font-size: 12px;
+    font-weight: 550;
+    cursor: pointer;
+}
+
+#cv-access .ca-help ol {
+    margin: 13px 0 0;
+    padding-left: 18px;
+
+    color: #71849e;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+#cv-access .ca-help li {
+    margin-bottom: 7px;
+}
+
+#cv-access .ca-help strong {
+    color: #344e70;
+    font-weight: 600;
+}
+
+#cv-access .ca-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    margin: 22px 5px 0;
+
+    color: #8595ab;
+    font-size: 11px;
+    font-weight: 450;
+}
+
+#cv-access .ca-version {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+#cv-access .ca-version::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #46b493;
+}
+
+#cv-access button:focus-visible,
+#cv-access a:focus-visible,
+#cv-access summary:focus-visible,
+#cv-session button:focus-visible {
+    outline: 3px solid rgba(37,99,235,.35);
+    outline-offset: 4px;
+}
+
+#cv-session {
+    position: fixed;
+    z-index: 10000;
+    right: 20px;
+    bottom: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    max-width: calc(100vw - 32px);
+    padding: 7px 8px 7px 12px;
+
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 16px;
+
+    background: rgba(250,252,255,.94);
+
+    box-shadow:
+        0 10px 32px rgba(36,62,106,.13),
+        0 2px 7px rgba(36,62,106,.06);
+
+    backdrop-filter: blur(24px) saturate(160%);
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    animation: ca-enter .35s ease both;
+}
+
+#cv-session .cs-status {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2cb88c;
+    box-shadow: 0 0 0 4px rgba(44,184,140,.11);
+}
+
+#cv-session .cs-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+#cv-session .cs-name {
+    overflow: hidden;
+    max-width: 155px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #213b60;
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+#cv-session .cs-remaining {
+    color: #8496b1;
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+#cv-session .cs-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 9px 11px;
+
+    border: 1px solid #e1e9f4;
+    border-radius: 10px;
+
+    background: #fff;
+    color: #516987;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        border-color .2s ease;
+}
+
+#cv-session .cs-logout svg {
+    width: 14px;
+    height: 14px;
+}
+
+#cv-session .cs-logout:hover {
+    background: #fff1f2;
+    border-color: #f4d4d9;
+    color: #bd4051;
+}
+
+@keyframes ca-enter {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ca-orbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ca-spinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 850px) {
+    #cv-access .ca-panel {
+        padding: 38px 32px;
+    }
+
+    #cv-access .ca-hero {
+        padding: 32px;
+    }
+}
+
+@media (max-width: 700px) {
+    #cv-access {
+        padding: 25px 15px;
+        align-items: start;
+    }
+
+    #cv-access .ca-shell {
+        max-width: 490px;
+    }
+
+    #cv-access .ca-header {
+        margin-bottom: 17px;
+    }
+
+    #cv-access .ca-card {
+        grid-template-columns: 1fr;
+        border-radius: 25px;
+    }
+
+    #cv-access .ca-hero {
+        min-height: 0;
+        padding: 27px;
+        margin: 7px;
+        border-radius: 19px;
+    }
+
+    #cv-access .ca-hero-content {
+        margin: 24px 0 3px;
+    }
+
+    #cv-access .ca-hero-title {
+        margin-bottom: 10px;
+        font-size: 32px;
+    }
+
+    #cv-access .ca-hero-title br {
+        display: none;
+    }
+
+    #cv-access .ca-hero-description {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    #cv-access .ca-project {
+        display: none;
+    }
+
+    #cv-access .ca-eyebrow {
+        display: none;
+    }
+
+    #cv-access .ca-panel {
+        padding: 26px 26px 32px;
+    }
+
+    #cv-access .ca-lock-icon {
+        display: none;
+    }
+
+    #cv-access .ca-title {
+        font-size: 25px;
+    }
+
+    #cv-access .ca-description {
+        margin-bottom: 22px;
+    }
+
+    #cv-access #ca-token {
+        font-size: 16px;
+    }
+
+    #cv-access .ca-footer {
+        flex-wrap: wrap;
+        font-size: 10px;
+    }
+
+    #cv-session {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    #cv-session .cs-info {
+        display: none;
+    }
+}
+
+@media (max-width: 380px) {
+    #cv-access .ca-brand-subtitle {
+        display: none;
+    }
+
+    #cv-access .ca-back {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    #cv-access .ca-panel {
+        padding: 22px 20px 28px;
+    }
+
+    #cv-access .ca-hero {
+        padding: 23px;
+    }
+
+    #cv-access .ca-hero-title {
+        font-size: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #cv-access *,
+    #cv-access *::before,
+    #cv-access *::after,
+    #cv-session,
+    #cv-session * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media print {
+    #cv-access,
+    #cv-session {
+        display: none !important;
+    }
+}
