@@ -342,3 +342,163 @@ initialize,
 initialize();
 }
 })();
+;
+/*! CV Studio Mobile Dock 3.3.0 */
+(() => {
+"use strict";
+const initialize = () => {
+const bar = document.querySelector(
+".shell .topbar"
+);
+if (!bar || bar.dataset.cgReady) {
+return;
+}
+bar.dataset.cgReady = "true";
+const mobile = window.matchMedia(
+"(max-width: 850px)"
+);
+const findLanguageControls = () => {
+const triggers = bar.querySelectorAll(
+"button[aria-haspopup], " +
+"button[aria-expanded], " +
+".cv-language-button, " +
+".cv-language-toggle, " +
+".cv-lang-trigger, " +
+".language-trigger, " +
+".language-toggle"
+);
+let found = false;
+for (const trigger of triggers) {
+if (trigger.id === "print-resume") {
+continue;
+}
+const container = trigger.parentElement;
+if (!container) {
+continue;
+}
+let menu = null;
+const controls = trigger.getAttribute(
+"aria-controls"
+);
+if (controls) {
+const controlled =
+document.getElementById(controls);
+if (
+controlled &&
+bar.contains(controlled)
+) {
+menu = controlled;
+}
+}
+if (!menu) {
+menu = container.querySelector(
+'[role="menu"], ' +
+'[role="listbox"], ' +
+'.cv-language-menu, ' +
+'.cv-lang-menu, ' +
+'.language-menu'
+);
+}
+if (!menu) {
+for (const child of container.children) {
+if (
+child === trigger ||
+child.contains(trigger)
+) {
+continue;
+}
+const links = child.querySelectorAll(
+'a[href*="en.html"], ' +
+'a[href*="pt-BR.html"], ' +
+'[hreflang]'
+);
+if (links.length >= 1) {
+menu = child;
+break;
+}
+}
+}
+if (
+!menu ||
+menu === bar ||
+menu.contains(trigger) ||
+menu.classList.contains("navigation")
+) {
+continue;
+}
+trigger.classList.add(
+"cg-language-trigger"
+);
+menu.classList.add(
+"cg-language-menu"
+);
+if (
+container !== bar &&
+!container.classList.contains("navigation")
+) {
+container.classList.add(
+"cg-language-container"
+);
+}
+found = true;
+}
+return found;
+};
+if (!findLanguageControls()) {
+const observer = new MutationObserver(() => {
+if (findLanguageControls()) {
+observer.disconnect();
+}
+});
+observer.observe(
+bar,
+{
+childList: true,
+subtree: true
+}
+);
+window.setTimeout(() => {
+observer.disconnect();
+}, 5000);
+}
+const updateDockSize = () => {
+if (!mobile.matches) {
+document.documentElement.style.removeProperty(
+"--cg-dock-height"
+);
+return;
+}
+const height = Math.ceil(
+bar.getBoundingClientRect().height
+);
+if (height > 0 && height < 160) {
+document.documentElement.style.setProperty(
+"--cg-dock-height",
+`${height}px`
+);
+}
+};
+if ("ResizeObserver" in window) {
+const sizeObserver = new ResizeObserver(() => {
+updateDockSize();
+});
+sizeObserver.observe(bar);
+}
+if (typeof mobile.addEventListener === "function") {
+mobile.addEventListener(
+"change",
+updateDockSize
+);
+}
+updateDockSize();
+};
+if (document.readyState === "loading") {
+document.addEventListener(
+"DOMContentLoaded",
+initialize,
+{ once: true }
+);
+} else {
+initialize();
+}
+})();

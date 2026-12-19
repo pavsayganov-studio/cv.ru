@@ -17,7 +17,7 @@
 
   <title>Pavel Sayganov — Analista de Negócios e Sistemas</title>
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%230c1220'/%3E%3Ctext x='32' y='41' fill='%23ffffff' font-family='Arial,sans-serif' font-size='26' font-weight='700' letter-spacing='-1.5' text-anchor='middle'%3E%D0%9F%D0%A1%3C/text%3E%3C/svg%3E">
+
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2537,16 +2537,162 @@
   <!-- CV Studio PT-BR 2.1.0 -->
 
   <!-- CV Studio Executive Hero 2.3.0 -->
-  
-  
+
+
 
   <!-- CV Studio Liquid Glass 3.0.0 -->
-  
-  
+
+
 
     <!-- CV Studio Liquid Glass Navbar 3.2.0 -->
-    <link id="cv-glass-navbar-css" rel="stylesheet" href="./assets/navbar.css?v=bddd13873798">
-    <script id="cv-glass-navbar-js" src="./assets/navbar.js?v=3dec26cdde6a" defer></script>
+    <link id="cv-glass-navbar-css" rel="stylesheet" href="./assets/navbar.css?v=5617a78947fc">
+    <script id="cv-glass-navbar-js" src="./assets/navbar.js?v=7f4faa09b3df" defer></script>
+
+    <!-- CV Studio Crystal Glass 3.3.0 -->
+    <link rel="icon" type="image/png" sizes="256x256" href="./assets/favicon-pt-BR.png?v=4a760f9e714b">
+    <link rel="apple-touch-icon" href="./assets/favicon-pt-BR.png?v=4a760f9e714b">
+    <script id="cv-mobile-startup">
+(() => {
+"use strict";
+if (!window.matchMedia("(max-width: 850px)").matches) {
+return;
+}
+if (window.location.hash) {
+return;
+}
+const entry = performance.getEntriesByType
+? performance.getEntriesByType("navigation")[0]
+: null;
+if (entry && entry.type === "back_forward") {
+return;
+}
+let cancelled = false;
+let finished = false;
+let previous = null;
+let timer = 0;
+const events = [
+"pointerdown",
+"touchstart",
+"wheel",
+"keydown"
+];
+try {
+if ("scrollRestoration" in history) {
+previous = history.scrollRestoration;
+history.scrollRestoration = "manual";
+}
+} catch (_) {
+}
+const restore = () => {
+if (finished) {
+return;
+}
+finished = true;
+if (timer) {
+clearTimeout(timer);
+}
+try {
+if (previous !== null) {
+history.scrollRestoration = previous;
+}
+} catch (_) {
+}
+for (const eventName of events) {
+window.removeEventListener(
+eventName,
+cancel,
+true
+);
+}
+window.removeEventListener("hashchange", cancel);
+window.removeEventListener("pagehide", cancel);
+};
+const cancel = () => {
+cancelled = true;
+restore();
+};
+const reset = () => {
+if (
+cancelled ||
+finished ||
+location.hash
+) {
+return;
+}
+const root = document.documentElement;
+const oldValue =
+root.style.getPropertyValue("scroll-behavior");
+const oldPriority =
+root.style.getPropertyPriority("scroll-behavior");
+root.style.setProperty(
+"scroll-behavior",
+"auto",
+"important"
+);
+window.scrollTo(0, 0);
+root.scrollTop = 0;
+if (document.body) {
+document.body.scrollTop = 0;
+}
+if (oldValue) {
+root.style.setProperty(
+"scroll-behavior",
+oldValue,
+oldPriority
+);
+} else {
+root.style.removeProperty("scroll-behavior");
+}
+};
+for (const eventName of events) {
+window.addEventListener(
+eventName,
+cancel,
+{
+passive: true,
+capture: true
+}
+);
+}
+window.addEventListener(
+"hashchange",
+cancel,
+{ once: true }
+);
+window.addEventListener(
+"pagehide",
+cancel,
+{ once: true }
+);
+document.addEventListener(
+"DOMContentLoaded",
+reset,
+{ once: true }
+);
+window.addEventListener(
+"pageshow",
+(event) => {
+if (event.persisted) {
+cancel();
+return;
+}
+if (cancelled || finished) {
+return;
+}
+reset();
+requestAnimationFrame(() => {
+reset();
+requestAnimationFrame(() => {
+reset();
+restore();
+});
+});
+},
+{ once: true }
+);
+timer = window.setTimeout(restore, 6000);
+})();
+    </script>
 </head>
 
 <body id="top">
