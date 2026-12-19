@@ -14,7 +14,43 @@
     "needsWindowLoad": false
 };
 
-    const VERSION = "1.1.0";
+    const VERSION = "2.0.0";
+
+    
+    /* CV International — language selection */
+
+    const CVI_FILES = Object.freeze({
+        "ru": "index.html",
+        "en": "en.html",
+        "pt-BR": "pt-BR.html"
+    });
+
+    const requestedLanguage =
+        new URLSearchParams(
+            window.location.search
+        ).get("lang");
+
+    const activeLanguage =
+        Object.prototype.hasOwnProperty.call(
+            CVI_FILES,
+            requestedLanguage
+        )
+        ? requestedLanguage
+        : "ru";
+
+    PROJECT.file = CVI_FILES[activeLanguage];
+
+    const CVI_CONFIG_URL = new URL(
+        "./config.json",
+        document.baseURI
+    );
+
+    const CVI_RUSSIAN_PATH =
+        "/repos/" +
+        encodeURIComponent(PROJECT.owner) +
+        "/" +
+        encodeURIComponent(PROJECT.repository) +
+        "/contents/index.html";
 
     const API_ORIGIN = "https://api.github.com";
 
@@ -479,6 +515,49 @@
                 return originalFetch(input, init);
             }
 
+            
+            /* CV International — per-language config */
+
+            if (
+                url.origin === CVI_CONFIG_URL.origin &&
+                url.pathname === CVI_CONFIG_URL.pathname
+            ) {
+                const response = await originalFetch(
+                    input,
+                    init
+                );
+
+                if (!response.ok) {
+                    return response;
+                }
+
+                const config = await response.json();
+
+                config.file = PROJECT.file;
+
+                return new Response(
+                    JSON.stringify(config),
+                    {
+                        status: 200,
+                        headers: {
+                            "Content-Type":
+                                "application/json; charset=utf-8"
+                        }
+                    }
+                );
+            }
+
+            if (
+                url.origin === API_ORIGIN &&
+                url.pathname === CVI_RUSSIAN_PATH &&
+                PROJECT.file !== "index.html"
+            ) {
+                throw new Error(
+                    "Редактор запросил неправильную языковую версию. " +
+                    "Публикация остановлена."
+                );
+            }
+
             if (url.origin !== API_ORIGIN) {
                 return originalFetch(input, init);
             }
@@ -856,6 +935,8 @@
 
         createSessionPanel();
 
+        setupInternationalStudio();
+
         connectPublicationForm();
 
         requestAnimationFrame(() => {
@@ -864,6 +945,1309 @@
             );
         });
     }
+
+
+    /* CV International — Hero photography */
+
+    function setupInternationalStudio() {
+        if (
+            !sessionRoot ||
+            document.getElementById("cvi-language")
+        ) {
+            return;
+        }
+
+        const language = document.createElement(
+            "select"
+        );
+
+        language.id = "cvi-language";
+        language.className = "cvi-language";
+
+        language.title = "Язык редактируемого резюме";
+
+        language.setAttribute(
+            "aria-label",
+            "Язык редактируемого резюме"
+        );
+
+        const options = [
+            ["ru", "RU"],
+            ["en", "EN"],
+            ["pt-BR", "PT-BR"]
+        ];
+
+        for (const [value, label] of options) {
+            const option = document.createElement(
+                "option"
+            );
+
+            option.value = value;
+            option.textContent = label;
+            option.selected = value === activeLanguage;
+
+            language.appendChild(option);
+        }
+
+        language.addEventListener(
+            "change",
+            () => {
+                const selected = language.value;
+
+                if (selected === activeLanguage) {
+                    return;
+                }
+
+                if (
+                    !window.confirm(
+                        "Перейти к другой языковой версии?\n\n" +
+                        "Сначала опубликуйте важные изменения. " +
+                        "После перехода потребуется повторный вход."
+                    )
+                ) {
+                    language.value = activeLanguage;
+                    return;
+                }
+
+                const address = new URL(
+                    window.location.href
+                );
+
+                address.searchParams.set(
+                    "lang",
+                    selected
+                );
+
+                address.hash = "";
+
+                window.location.assign(
+                    address.href
+                );
+            }
+        );
+
+        const photo = document.createElement(
+            "button"
+        );
+
+        photo.type = "button";
+        photo.className = "cvi-photo";
+
+        photo.title = "Фотография в Hero";
+
+        photo.setAttribute(
+            "aria-label",
+            "Настроить фотографию в Hero"
+        );
+
+        photo.innerHTML =
+            '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+            '<path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2' +
+            'v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9' +
+            'a2 2 0 0 1 2-2Z"/>' +
+            '<circle cx="12" cy="13" r="4"/>' +
+            '</svg><span>Фотография</span>';
+
+        const logout = sessionRoot.querySelector(
+            ".cs-logout"
+        );
+
+        sessionRoot.insertBefore(
+            language,
+            logout
+        );
+
+        sessionRoot.insertBefore(
+            photo,
+            logout
+        );
+
+        photo.addEventListener(
+            "click",
+            openPortraitEditor
+        );
+
+        document.title =
+            "CV Studio · " +
+            activeLanguage.toUpperCase();
+
+        /*
+         * Ensure local site shortcuts point to the
+         * selected language when they use the root URL.
+         */
+
+        if (activeLanguage !== "ru") {
+            for (
+                const link of document.querySelectorAll(
+                    'a[href="../"], a[href="../index.html"]'
+                )
+            ) {
+                if (
+                    !link.closest("#cv-access")
+                ) {
+                    link.href =
+                        "../" + PROJECT.file;
+                }
+            }
+        }
+    }
+
+    async function portraitRequest(
+        method,
+        body
+    ) {
+        if (
+            !authorized ||
+            !accessToken
+        ) {
+            throw new Error(
+                "Выполните вход повторно."
+            );
+        }
+
+        const path =
+            API_ORIGIN +
+            REPOSITORY_PATH +
+            "/contents/assets/portrait.webp";
+
+        const address =
+            method === "GET"
+                ? path +
+                    "?ref=" +
+                    encodeURIComponent(
+                        PROJECT.branch
+                    )
+                : path;
+
+        if (
+            !["GET", "PUT", "DELETE"].includes(
+                method
+            )
+        ) {
+            throw new Error(
+                "Неизвестная операция."
+            );
+        }
+
+        const headers = {
+            "Authorization":
+                "Bearer " + accessToken,
+
+            "Accept":
+                "application/vnd.github+json",
+
+            "X-GitHub-Api-Version":
+                "2022-11-28"
+        };
+
+        const request = {
+            method,
+            headers,
+            cache: "no-store",
+            credentials: "omit",
+            redirect: "error",
+            referrerPolicy: "no-referrer"
+        };
+
+        if (body) {
+            headers["Content-Type"] =
+                "application/json";
+
+            request.body = JSON.stringify(body);
+        }
+
+        const response = await originalFetch(
+            address,
+            request
+        );
+
+        rememberRate(response);
+
+        if (
+            response.status === 404 &&
+            method === "GET"
+        ) {
+            return null;
+        }
+
+        if (response.status === 401) {
+            throw new Error(
+                "Токен недействителен или отозван."
+            );
+        }
+
+        if (
+            response.status === 403 ||
+            response.status === 429
+        ) {
+            if (
+                response.headers.get(
+                    "x-ratelimit-remaining"
+                ) === "0"
+            ) {
+                throw new Error(
+                    rateError(response)
+                );
+            }
+
+            throw new Error(
+                "GitHub отказал в доступе. " +
+                "Проверьте разрешение Contents: Read and write."
+            );
+        }
+
+        if (
+            response.status === 409 ||
+            response.status === 422
+        ) {
+            throw new Error(
+                "Фотография изменилась в репозитории " +
+                "или ветка защищена. " +
+                "Закройте окно и откройте его повторно."
+            );
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                "Ошибка GitHub: " +
+                response.status + "."
+            );
+        }
+
+        return response.json();
+    }
+
+    function openPortraitEditor() {
+        if (
+            !authorized ||
+            !accessToken
+        ) {
+            return;
+        }
+
+        const existing =
+            document.getElementById(
+                "cvi-dialog"
+            );
+
+        if (existing) {
+            if (!existing.open) {
+                existing.showModal();
+            }
+
+            return;
+        }
+
+        const dialog = document.createElement(
+            "dialog"
+        );
+
+        dialog.id = "cvi-dialog";
+
+        dialog.setAttribute(
+            "aria-labelledby",
+            "cvi-title"
+        );
+
+        dialog.innerHTML = `
+            <div class="cvi-head">
+                <div>
+                    <div class="cvi-eyebrow">
+                        CV Studio · Hero
+                    </div>
+
+                    <h2 id="cvi-title">
+                        Фотография профиля
+                    </h2>
+
+                    <p class="cvi-description">
+                        Единая фотография для русской,
+                        английской и бразильской версий сайта.
+                    </p>
+                </div>
+
+                <button
+                    class="cvi-close"
+                    type="button"
+                    id="cvi-close"
+                    aria-label="Закрыть"
+                >×</button>
+            </div>
+
+            <div class="cvi-preview">
+
+                <div class="cvi-ring">
+
+                    <canvas
+                        id="cvi-canvas"
+                        width="960"
+                        height="960"
+                        aria-label="Предпросмотр фотографии"
+                    ></canvas>
+
+                </div>
+
+            </div>
+
+            <div class="cvi-controls">
+
+                <div class="cvi-upload-row">
+
+                    <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        id="cvi-file"
+                        hidden
+                    >
+
+                    <button
+                        type="button"
+                        class="cvi-upload"
+                        id="cvi-upload"
+                    >
+                        Выбрать фотографию
+                    </button>
+
+                    <button
+                        type="button"
+                        class="cvi-reset"
+                        id="cvi-reset"
+                    >
+                        Сбросить
+                    </button>
+
+                    <span class="cvi-hint">
+                        JPG, PNG, WebP · до 20 МБ
+                    </span>
+
+                </div>
+
+                <div class="cvi-slider">
+
+                    <label for="cvi-scale">
+                        Масштаб
+                    </label>
+
+                    <input
+                        id="cvi-scale"
+                        type="range"
+                        min="100"
+                        max="350"
+                        value="100"
+                        step="1"
+                    >
+
+                    <output id="cvi-scale-value">
+                        100%
+                    </output>
+
+                </div>
+
+                <div class="cvi-slider">
+
+                    <label for="cvi-horizontal">
+                        По горизонтали
+                    </label>
+
+                    <input
+                        id="cvi-horizontal"
+                        type="range"
+                        min="-100"
+                        max="100"
+                        value="0"
+                        step="1"
+                    >
+
+                    <output id="cvi-horizontal-value">
+                        0
+                    </output>
+
+                </div>
+
+                <div class="cvi-slider">
+
+                    <label for="cvi-vertical">
+                        По вертикали
+                    </label>
+
+                    <input
+                        id="cvi-vertical"
+                        type="range"
+                        min="-100"
+                        max="100"
+                        value="0"
+                        step="1"
+                    >
+
+                    <output id="cvi-vertical-value">
+                        0
+                    </output>
+
+                </div>
+
+                <p class="cvi-hint">
+                    Перемещайте фотографию мышью или пальцем.
+                    Для лучшего качества используйте исходное
+                    изображение от 1000 × 1000 пикселей.
+                </p>
+
+                <p class="cvi-hint">
+                    Публикация фотографии выполняется отдельно
+                    от публикации текста резюме.
+                </p>
+
+            </div>
+
+            <div
+                id="cvi-message"
+                class="cvi-message"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+            <div class="cvi-footer">
+
+                <button
+                    type="button"
+                    id="cvi-remove"
+                    class="cvi-remove"
+                    disabled
+                >
+                    Удалить фото
+                </button>
+
+                <button
+                    type="button"
+                    id="cvi-save"
+                    class="cvi-save"
+                    disabled
+                >
+                    Опубликовать фото
+                </button>
+
+            </div>
+        `;
+
+        document.body.appendChild(dialog);
+
+        dialog.showModal();
+
+        const getElement = id =>
+            dialog.querySelector("#" + id);
+
+        const canvas = getElement("cvi-canvas");
+
+        const context = canvas.getContext(
+            "2d",
+            { alpha: false }
+        );
+
+        const fileInput = getElement("cvi-file");
+        const upload = getElement("cvi-upload");
+        const save = getElement("cvi-save");
+        const remove = getElement("cvi-remove");
+        const close = getElement("cvi-close");
+        const reset = getElement("cvi-reset");
+
+        const scale = getElement("cvi-scale");
+
+        const horizontal =
+            getElement("cvi-horizontal");
+
+        const vertical =
+            getElement("cvi-vertical");
+
+        const status = getElement("cvi-message");
+
+        let bitmap = null;
+        let currentSha = null;
+
+        let busy = false;
+        let ready = false;
+        let drag = null;
+        let renderFrame = 0;
+
+        function message(
+            text,
+            type = "info"
+        ) {
+            status.textContent = text;
+
+            status.dataset.visible =
+                text ? "true" : "false";
+
+            status.dataset.error =
+                type === "error"
+                    ? "true"
+                    : "false";
+
+            status.dataset.success =
+                type === "success"
+                    ? "true"
+                    : "false";
+        }
+
+        function refreshControls() {
+            upload.disabled = busy || !ready;
+            fileInput.disabled = busy || !ready;
+
+            save.disabled =
+                busy || !ready || !bitmap;
+
+            remove.disabled =
+                busy || !ready || !currentSha;
+
+            scale.disabled = busy || !bitmap;
+
+            horizontal.disabled =
+                busy || !bitmap;
+
+            vertical.disabled =
+                busy || !bitmap;
+
+            reset.disabled = busy || !bitmap;
+            close.disabled = busy;
+
+            save.textContent = busy
+                ? "Подождите…"
+                : "Опубликовать фото";
+        }
+
+        function setBusy(value) {
+            busy = value;
+
+            refreshControls();
+        }
+
+        function resetPosition() {
+            scale.value = "100";
+            horizontal.value = "0";
+            vertical.value = "0";
+
+            draw();
+        }
+
+        function geometry() {
+            if (!bitmap) {
+                return null;
+            }
+
+            const size = canvas.width;
+
+            const fit = Math.max(
+                size / bitmap.width,
+                size / bitmap.height
+            );
+
+            const zoom =
+                Number(scale.value) / 100;
+
+            const width =
+                bitmap.width * fit * zoom;
+
+            const height =
+                bitmap.height * fit * zoom;
+
+            const maxX = Math.max(
+                0,
+                (width - size) / 2
+            );
+
+            const maxY = Math.max(
+                0,
+                (height - size) / 2
+            );
+
+            return {
+                width,
+                height,
+                maxX,
+                maxY,
+
+                x:
+                    (size - width) / 2 +
+                    maxX *
+                    Number(horizontal.value) /
+                    100,
+
+                y:
+                    (size - height) / 2 +
+                    maxY *
+                    Number(vertical.value) /
+                    100
+            };
+        }
+
+        function draw() {
+            const size = canvas.width;
+
+            context.fillStyle = "#18375e";
+
+            context.fillRect(
+                0,
+                0,
+                size,
+                size
+            );
+
+            if (bitmap) {
+                const area = geometry();
+
+                context.imageSmoothingEnabled = true;
+                context.imageSmoothingQuality = "high";
+
+                context.drawImage(
+                    bitmap,
+                    area.x,
+                    area.y,
+                    area.width,
+                    area.height
+                );
+            } else {
+                const gradient =
+                    context.createLinearGradient(
+                        0,
+                        0,
+                        size,
+                        size
+                    );
+
+                gradient.addColorStop(
+                    0,
+                    "#315b95"
+                );
+
+                gradient.addColorStop(
+                    1,
+                    "#11294c"
+                );
+
+                context.fillStyle = gradient;
+
+                context.fillRect(
+                    0,
+                    0,
+                    size,
+                    size
+                );
+
+                context.fillStyle = "#e1efff";
+
+                context.font =
+                    "600 260px Arial, sans-serif";
+
+                context.textAlign = "center";
+                context.textBaseline = "middle";
+
+                context.fillText(
+                    "ПС",
+                    size / 2,
+                    size / 2 + 10
+                );
+            }
+
+            getElement(
+                "cvi-scale-value"
+            ).textContent =
+                scale.value + "%";
+
+            getElement(
+                "cvi-horizontal-value"
+            ).textContent =
+                horizontal.value;
+
+            getElement(
+                "cvi-vertical-value"
+            ).textContent =
+                vertical.value;
+        }
+
+        function scheduleDraw() {
+            if (renderFrame) {
+                return;
+            }
+
+            renderFrame = requestAnimationFrame(
+                () => {
+                    renderFrame = 0;
+                    draw();
+                }
+            );
+        }
+
+        async function decodeImage(blob) {
+            if (
+                typeof createImageBitmap !==
+                "function"
+            ) {
+                throw new Error(
+                    "Для обработки фотографии нужен " +
+                    "современный браузер."
+                );
+            }
+
+            const decoded = await createImageBitmap(
+                blob,
+                {
+                    imageOrientation: "from-image"
+                }
+            );
+
+            if (
+                decoded.width < 100 ||
+                decoded.height < 100 ||
+                decoded.width * decoded.height >
+                    65000000
+            ) {
+                decoded.close();
+
+                throw new Error(
+                    "Неподходящее разрешение фотографии."
+                );
+            }
+
+            if (bitmap) {
+                bitmap.close();
+            }
+
+            bitmap = decoded;
+
+            resetPosition();
+        }
+
+        async function loadCurrentPhoto() {
+            setBusy(true);
+
+            message(
+                "Загружаем текущую фотографию…"
+            );
+
+            try {
+                const data = await portraitRequest(
+                    "GET"
+                );
+
+                if (!dialog.isConnected) {
+                    return;
+                }
+
+                if (data) {
+                    currentSha = data.sha;
+
+                    if (
+                        !data.content ||
+                        data.encoding !== "base64"
+                    ) {
+                        throw new Error(
+                            "Не удалось прочитать фотографию."
+                        );
+                    }
+
+                    const binary = atob(
+                        data.content.replace(
+                            /\s/g,
+                            ""
+                        )
+                    );
+
+                    const bytes = new Uint8Array(
+                        binary.length
+                    );
+
+                    for (
+                        let i = 0;
+                        i < binary.length;
+                        i++
+                    ) {
+                        bytes[i] =
+                            binary.charCodeAt(i);
+                    }
+
+                    const blob = new Blob(
+                        [bytes],
+                        {
+                            type: "image/webp"
+                        }
+                    );
+
+                    await decodeImage(blob);
+                }
+
+                ready = true;
+
+                message("");
+
+            } catch (error) {
+                message(
+                    error.message ||
+                    "Не удалось загрузить фотографию.",
+                    "error"
+                );
+
+            } finally {
+                setBusy(false);
+            }
+        }
+
+        for (
+            const control of [
+                scale,
+                horizontal,
+                vertical
+            ]
+        ) {
+            control.addEventListener(
+                "input",
+                scheduleDraw
+            );
+        }
+
+        canvas.addEventListener(
+            "pointerdown",
+            event => {
+                if (
+                    !bitmap ||
+                    busy
+                ) {
+                    return;
+                }
+
+                const rect =
+                    canvas.getBoundingClientRect();
+
+                drag = {
+                    id: event.pointerId,
+
+                    x: event.clientX,
+                    y: event.clientY,
+
+                    horizontal:
+                        Number(horizontal.value),
+
+                    vertical:
+                        Number(vertical.value),
+
+                    ratio:
+                        canvas.width / rect.width,
+
+                    geometry: geometry()
+                };
+
+                canvas.setPointerCapture(
+                    event.pointerId
+                );
+            }
+        );
+
+        canvas.addEventListener(
+            "pointermove",
+            event => {
+                if (
+                    !drag ||
+                    event.pointerId !== drag.id ||
+                    busy
+                ) {
+                    return;
+                }
+
+                const dx =
+                    (event.clientX - drag.x) *
+                    drag.ratio;
+
+                const dy =
+                    (event.clientY - drag.y) *
+                    drag.ratio;
+
+                if (drag.geometry.maxX > 0) {
+                    horizontal.value =
+                        String(
+                            Math.round(
+                                drag.horizontal +
+                                dx /
+                                drag.geometry.maxX *
+                                100
+                            )
+                        );
+                }
+
+                if (drag.geometry.maxY > 0) {
+                    vertical.value =
+                        String(
+                            Math.round(
+                                drag.vertical +
+                                dy /
+                                drag.geometry.maxY *
+                                100
+                            )
+                        );
+                }
+
+                scheduleDraw();
+            }
+        );
+
+        const stopDragging = () => {
+            drag = null;
+        };
+
+        canvas.addEventListener(
+            "pointerup",
+            stopDragging
+        );
+
+        canvas.addEventListener(
+            "pointercancel",
+            stopDragging
+        );
+
+        canvas.addEventListener(
+            "lostpointercapture",
+            stopDragging
+        );
+
+        upload.addEventListener(
+            "click",
+            () => {
+                fileInput.click();
+            }
+        );
+
+        reset.addEventListener(
+            "click",
+            resetPosition
+        );
+
+        fileInput.addEventListener(
+            "change",
+            async () => {
+                const file = fileInput.files[0];
+
+                if (!file) {
+                    return;
+                }
+
+                fileInput.value = "";
+
+                if (
+                    ![
+                        "image/jpeg",
+                        "image/png",
+                        "image/webp"
+                    ].includes(file.type)
+                ) {
+                    message(
+                        "Выберите JPG, PNG или WebP.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                if (
+                    file.size >
+                    20 * 1024 * 1024
+                ) {
+                    message(
+                        "Размер файла превышает 20 МБ.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                setBusy(true);
+
+                try {
+                    await decodeImage(file);
+
+                    message(
+                        "Фотография подготовлена. " +
+                        "Настройте положение и нажмите " +
+                        "«Опубликовать фото»."
+                    );
+
+                } catch (error) {
+                    message(
+                        error.message ||
+                        "Не удалось открыть изображение.",
+                        "error"
+                    );
+
+                } finally {
+                    setBusy(false);
+                }
+            }
+        );
+
+        function encodeWebP(quality) {
+            return new Promise(
+                (resolve, reject) => {
+                    canvas.toBlob(
+                        blob => {
+                            if (
+                                !blob ||
+                                blob.type !== "image/webp"
+                            ) {
+                                reject(
+                                    new Error(
+                                        "Браузер не поддерживает " +
+                                        "экспорт WebP."
+                                    )
+                                );
+
+                                return;
+                            }
+
+                            resolve(blob);
+                        },
+                        "image/webp",
+                        quality
+                    );
+                }
+            );
+        }
+
+        function blobToBase64(blob) {
+            return new Promise(
+                (resolve, reject) => {
+                    const reader = new FileReader();
+
+                    reader.onload = () => {
+                        const value = String(
+                            reader.result
+                        );
+
+                        resolve(
+                            value.split(",")[1]
+                        );
+                    };
+
+                    reader.onerror = () => {
+                        reject(
+                            new Error(
+                                "Не удалось обработать файл."
+                            )
+                        );
+                    };
+
+                    reader.readAsDataURL(blob);
+                }
+            );
+        }
+
+        save.addEventListener(
+            "click",
+            async () => {
+                if (
+                    !bitmap ||
+                    busy ||
+                    !ready
+                ) {
+                    return;
+                }
+
+                setBusy(true);
+
+                message(
+                    "Оптимизация и публикация фотографии…"
+                );
+
+                try {
+                    draw();
+
+                    let blob = await encodeWebP(
+                        .91
+                    );
+
+                    if (blob.size > 650000) {
+                        blob = await encodeWebP(
+                            .84
+                        );
+                    }
+
+                    if (blob.size > 900000) {
+                        blob = await encodeWebP(
+                            .75
+                        );
+                    }
+
+                    if (blob.size > 950000) {
+                        throw new Error(
+                            "Изображение слишком сложное. " +
+                            "Выберите другую фотографию."
+                        );
+                    }
+
+                    const content =
+                        await blobToBase64(blob);
+
+                    const body = {
+                        message:
+                            "Update shared CV Hero portrait",
+
+                        branch: PROJECT.branch,
+                        content
+                    };
+
+                    if (currentSha) {
+                        body.sha = currentSha;
+                    }
+
+                    const response =
+                        await portraitRequest(
+                            "PUT",
+                            body
+                        );
+
+                    if (
+                        !response ||
+                        !response.content ||
+                        !response.content.sha
+                    ) {
+                        throw new Error(
+                            "GitHub не подтвердил загрузку."
+                        );
+                    }
+
+                    currentSha =
+                        response.content.sha;
+
+                    const kilobytes = Math.round(
+                        blob.size / 1024
+                    );
+
+                    message(
+                        "Фотография отправлена в GitHub. " +
+                        "960 × 960 px · WebP · " +
+                        kilobytes +
+                        " КБ. После сборки GitHub Pages " +
+                        "она появится во всех версиях сайта.",
+                        "success"
+                    );
+
+                } catch (error) {
+                    message(
+                        error.message ||
+                        "Не удалось опубликовать фотографию.",
+                        "error"
+                    );
+
+                } finally {
+                    setBusy(false);
+                }
+            }
+        );
+
+        remove.addEventListener(
+            "click",
+            async () => {
+                if (
+                    !currentSha ||
+                    busy ||
+                    !ready
+                ) {
+                    return;
+                }
+
+                if (
+                    !window.confirm(
+                        "Удалить фотографию со всех " +
+                        "языковых версий сайта?\n\n" +
+                        "В Hero снова появится " +
+                        "декоративный круг."
+                    )
+                ) {
+                    return;
+                }
+
+                setBusy(true);
+
+                try {
+                    await portraitRequest(
+                        "DELETE",
+                        {
+                            message:
+                                "Remove shared CV Hero portrait",
+
+                            sha: currentSha,
+
+                            branch: PROJECT.branch
+                        }
+                    );
+
+                    currentSha = null;
+
+                    if (bitmap) {
+                        bitmap.close();
+                        bitmap = null;
+                    }
+
+                    resetPosition();
+
+                    message(
+                        "Фотография удалена из текущей " +
+                        "версии сайта. Изменение появится " +
+                        "после сборки GitHub Pages.",
+                        "success"
+                    );
+
+                } catch (error) {
+                    message(
+                        error.message ||
+                        "Не удалось удалить фотографию.",
+                        "error"
+                    );
+
+                } finally {
+                    setBusy(false);
+                }
+            }
+        );
+
+        close.addEventListener(
+            "click",
+            () => {
+                if (!busy) {
+                    dialog.close();
+                }
+            }
+        );
+
+        dialog.addEventListener(
+            "cancel",
+            event => {
+                if (busy) {
+                    event.preventDefault();
+                }
+            }
+        );
+
+        dialog.addEventListener(
+            "close",
+            () => {
+                if (bitmap) {
+                    bitmap.close();
+                    bitmap = null;
+                }
+
+                if (renderFrame) {
+                    cancelAnimationFrame(
+                        renderFrame
+                    );
+                }
+
+                dialog.remove();
+            },
+            { once: true }
+        );
+
+        draw();
+
+        refreshControls();
+
+        loadCurrentPhoto();
+    }
+
 
     function renderLogin() {
         document.documentElement.classList.add(
