@@ -1,0 +1,369 @@
+/*
+ * CV STUDIO 3.0.0
+ * Liquid Glass — Administration
+ *
+ * Lightweight administrative surfaces.
+ */
+
+@media screen {
+
+    :root {
+        --cvg-edge:
+            inset 0 1px 0 rgba(255,255,255,.96),
+            inset 0 -1px 0 rgba(76,117,182,.065);
+
+        --cvg-shadow:
+            0 2px 6px rgba(25,48,83,.045),
+            0 12px 28px rgba(25,48,83,.075);
+
+        --cvg-ease:
+            cubic-bezier(.22, 1, .36, 1);
+    }
+
+    /*
+     * FORM CONTROLS
+     */
+
+    body input[type="text"],
+    body input[type="password"],
+    body input[type="search"],
+    body input[type="email"],
+    body input[type="url"],
+    body textarea,
+    body select {
+        border-radius: 15px;
+
+        border-color: rgba(113,143,189,.26);
+
+        box-shadow:
+            inset 0 1px 2px rgba(30,58,103,.035);
+
+        accent-color: #2464ca;
+
+        transition:
+            border-color 160ms ease,
+            box-shadow 160ms ease;
+    }
+
+    body input[type="text"]:focus-visible,
+    body input[type="password"]:focus-visible,
+    body input[type="search"]:focus-visible,
+    body input[type="email"]:focus-visible,
+    body input[type="url"]:focus-visible,
+    body textarea:focus-visible,
+    body select:focus-visible {
+        border-color: #528de8;
+
+        outline: 2px solid #528de8;
+
+        outline-offset: 2px;
+    }
+
+    body input[type="range"] {
+        accent-color: #2869cd;
+    }
+
+    /*
+     * SESSION CONTROLS
+     */
+
+    #cv-session {
+        border-radius: 23px !important;
+
+        background:
+            linear-gradient(
+                139deg,
+                rgba(255,255,255,.99),
+                rgba(241,247,255,.98)
+            ) !important;
+
+        border:
+            1px solid rgba(255,255,255,.98)
+            !important;
+
+        box-shadow:
+            var(--cvg-edge),
+            var(--cvg-shadow)
+            !important;
+
+        color: #20314c;
+
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+
+    #cv-session button,
+    #cv-session select {
+        min-height: 36px;
+
+        border-radius: 14px !important;
+
+        transition:
+            transform 220ms var(--cvg-ease),
+            background-color 160ms ease;
+    }
+
+    #cv-session #cve-session-trigger {
+        background:
+            linear-gradient(
+                145deg,
+                #f3f8ff,
+                #dceaff
+            ) !important;
+
+        border:
+            1px solid rgba(97,148,221,.2)
+            !important;
+
+        border-radius: 100px !important;
+
+        color: #1954a4 !important;
+
+        box-shadow:
+            inset 0 1px 0 #fff,
+            0 2px 5px rgba(45,82,145,.055);
+    }
+
+    /*
+     * LANGUAGE EDITIONS
+     */
+
+    #cve-panel .cve-trigger {
+        min-height: 46px;
+
+        padding: 8px 14px 8px 9px;
+
+        border-radius: 100px !important;
+
+        background:
+            linear-gradient(
+                145deg,
+                #ffffff,
+                #edf4ff
+            ) !important;
+
+        border:
+            1px solid rgba(255,255,255,.98)
+            !important;
+
+        box-shadow:
+            var(--cvg-edge),
+            var(--cvg-shadow)
+            !important;
+
+        transition:
+            transform 250ms var(--cvg-ease);
+    }
+
+    #cve-panel .cve-menu {
+        background:
+            linear-gradient(
+                145deg,
+                #ffffff,
+                #f2f7ff
+            ) !important;
+
+        border:
+            1px solid rgba(255,255,255,.98)
+            !important;
+
+        border-radius: 27px !important;
+
+        box-shadow:
+            var(--cvg-edge),
+            0 5px 14px rgba(27,51,88,.075),
+            0 19px 44px rgba(27,51,88,.11)
+            !important;
+
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+
+    #cve-panel .cve-option {
+        border-radius: 18px !important;
+    }
+
+    #cve-panel .cve-option[aria-current="page"] {
+        background:
+            linear-gradient(
+                147deg,
+                #eef5ff,
+                #e0edff
+            ) !important;
+
+        border-color:
+            rgba(75,132,214,.15)
+            !important;
+
+        box-shadow:
+            inset 0 1px 0 rgba(255,255,255,.95);
+    }
+
+    #cve-panel .cve-code {
+        border-radius: 11px;
+
+        background:
+            linear-gradient(
+                145deg,
+                #eef6ff,
+                #dceaff
+            );
+
+        box-shadow:
+            inset 0 1px 0 rgba(255,255,255,.95);
+    }
+
+    #cve-panel
+    .cve-option[aria-current="page"]
+    .cve-code {
+        background:
+            linear-gradient(
+                145deg,
+                #3878dc,
+                #1850a7
+            ) !important;
+
+        color: #fff !important;
+
+        box-shadow:
+            inset 0 1px 0 rgba(255,255,255,.26),
+            0 2px 5px rgba(37,86,158,.16);
+    }
+
+    #cve-panel .cve-preview {
+        min-height: 44px;
+
+        border-radius: 15px;
+    }
+
+    /*
+     * PHOTO MANAGER
+     */
+
+    #cvi-dialog {
+        border-radius: 30px !important;
+
+        border:
+            1px solid rgba(255,255,255,.98)
+            !important;
+
+        background:
+            linear-gradient(
+                142deg,
+                #ffffff,
+                #f2f7ff
+            ) !important;
+
+        box-shadow:
+            var(--cvg-edge),
+            0 8px 20px rgba(12,33,65,.1),
+            0 26px 65px rgba(12,33,65,.16)
+            !important;
+    }
+
+    #cvi-dialog::backdrop {
+        background:
+            rgba(15,27,48,.34);
+    }
+
+    #cvi-dialog button {
+        min-height: 42px;
+
+        border-radius: 15px !important;
+    }
+
+    /*
+     * ACCESS AND PUBLISH CONTROLS
+     */
+
+    body button[type="submit"] {
+        border-radius: 16px;
+
+        font-weight: 600;
+
+        letter-spacing: -.015em;
+    }
+
+    body button:focus-visible,
+    body a:focus-visible {
+        outline: 3px solid #4989e9;
+
+        outline-offset: 3px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+
+        #cve-panel .cve-trigger:hover,
+        #cv-session #cve-session-trigger:hover {
+            transform:
+                translateY(-1px)
+                scale(1.015);
+        }
+    }
+
+    #cv-session #cve-session-trigger:active,
+    #cve-panel .cve-trigger:active {
+        transform:
+            scale(.975);
+    }
+
+    @media (max-width: 650px) {
+
+        #cv-session {
+            border-radius: 20px !important;
+        }
+
+        #cve-panel .cve-menu {
+            border-radius: 23px !important;
+        }
+
+        #cvi-dialog {
+            border-radius: 24px !important;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        #cv-session *,
+        #cve-panel *,
+        #cvi-dialog * {
+            transition: none !important;
+
+            animation: none !important;
+        }
+
+        #cv-session #cve-session-trigger,
+        #cve-panel .cve-trigger {
+            transform: none !important;
+        }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+
+        #cv-session,
+        #cve-panel .cve-menu,
+        #cve-panel .cve-trigger,
+        #cvi-dialog {
+            background: #fff !important;
+
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+        }
+    }
+
+    @media (forced-colors: active) {
+
+        #cv-session,
+        #cve-panel .cve-menu,
+        #cve-panel .cve-trigger,
+        #cvi-dialog {
+            background: Canvas !important;
+
+            color: CanvasText !important;
+
+            border: 1px solid CanvasText !important;
+
+            box-shadow: none !important;
+        }
+    }
+}
