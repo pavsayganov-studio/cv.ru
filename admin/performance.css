@@ -1,0 +1,391 @@
+/* CV Studio Performance 1.2.0 */
+
+:root {
+    --studio-scroll-thumb: rgba(106, 131, 166, .32);
+    --studio-scroll-hover: rgba(75, 107, 155, .52);
+    --studio-scroll-active: rgba(53, 95, 163, .68);
+
+    --studio-surface-border: rgba(172, 192, 220, .29);
+
+    --studio-ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+/* Native scrolling */
+
+html:not(.cv-access-locked) {
+    scroll-behavior: auto !important;
+    scroll-padding-block: 18px;
+    -webkit-text-size-adjust: 100%;
+}
+
+html:not(.cv-access-locked) body {
+    scroll-behavior: auto !important;
+}
+
+html:not(.cv-access-locked) body,
+html:not(.cv-access-locked) body * {
+    scrollbar-width: thin;
+    scrollbar-color:
+        var(--studio-scroll-thumb)
+        transparent;
+}
+
+html:not(.cv-access-locked) body * {
+    scroll-behavior: auto;
+}
+
+/* Scroll surfaces */
+
+html:not(.cv-access-locked) [data-cv-scroll-surface] {
+    scroll-behavior: auto !important;
+    scroll-padding-block: 16px;
+    overflow-anchor: auto;
+}
+
+html:not(.cv-access-locked)
+[data-cv-scroll-surface="panel"] {
+    overscroll-behavior-y: contain;
+}
+
+html:not(.cv-access-locked)
+[data-cv-scroll-surface="horizontal"] {
+    overscroll-behavior-x: contain;
+}
+
+/* Scrollbars */
+
+html:not(.cv-access-locked) ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+html:not(.cv-access-locked) ::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+html:not(.cv-access-locked) ::-webkit-scrollbar-thumb {
+    min-height: 42px;
+
+    border: 3px solid transparent;
+    border-radius: 100px;
+
+    background-color: var(--studio-scroll-thumb);
+    background-clip: padding-box;
+}
+
+html:not(.cv-access-locked)
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--studio-scroll-hover);
+}
+
+html:not(.cv-access-locked)
+::-webkit-scrollbar-thumb:active {
+    background-color: var(--studio-scroll-active);
+}
+
+html:not(.cv-access-locked) ::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* Static glass surfaces */
+
+html:not(.cv-access-locked) [data-cv-glass] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+html:not(.cv-access-locked) [data-cv-glass="light"] {
+    background-color: var(
+        --cv-optimized-glass,
+        rgba(248, 251, 255, .96)
+    ) !important;
+}
+
+html:not(.cv-access-locked) [data-cv-glass="dark"] {
+    background-color: var(
+        --cv-optimized-glass,
+        rgba(15, 31, 55, .97)
+    ) !important;
+}
+
+html:not(.cv-access-locked) [data-cv-soft-shadow] {
+    box-shadow:
+        0 6px 20px rgba(28, 53, 92, .055),
+        0 1px 3px rgba(28, 53, 92, .035),
+        inset 0 1px 0 rgba(255, 255, 255, .28)
+        !important;
+}
+
+/* Independent rendering boundaries */
+
+html:not(.cv-access-locked)
+[data-cv-render-boundary] {
+    isolation: isolate;
+}
+
+/* Preview */
+
+html:not(.cv-access-locked) iframe {
+    transition-property: opacity !important;
+    transition-duration: .14s !important;
+    transition-timing-function: var(--studio-ease) !important;
+
+    image-rendering: auto;
+}
+
+html:not(.cv-access-locked)
+[data-cv-preview-surface] {
+    scroll-behavior: auto !important;
+    overflow-anchor: none;
+}
+
+html:not(.cv-access-locked)
+[data-cv-preview-surface] iframe {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+/* Form controls */
+
+html:not(.cv-access-locked) :is(
+    input,
+    textarea,
+    select
+) {
+    scroll-margin-block: 24px;
+    caret-color: #2563eb;
+
+    transition-property:
+        border-color,
+        background-color,
+        color,
+        box-shadow
+        !important;
+
+    transition-duration: .14s !important;
+    transition-timing-function: var(--studio-ease) !important;
+}
+
+html:not(.cv-access-locked) textarea {
+    scroll-padding-block: 10px;
+    resize: vertical;
+}
+
+html:not(.cv-access-locked)
+:is(input, textarea, select):focus-visible {
+    outline-offset: 3px;
+}
+
+html:not(.cv-access-locked) :is(
+    button,
+    a,
+    [role="button"]
+) {
+    -webkit-tap-highlight-color: transparent;
+
+    transition-property:
+        background-color,
+        color,
+        border-color,
+        opacity,
+        transform,
+        box-shadow
+        !important;
+
+    transition-duration: .16s !important;
+    transition-timing-function: var(--studio-ease) !important;
+}
+
+/* Avoid unnecessary animated decoration */
+
+html:not(.cv-access-locked) :is(
+    .ambient,
+    .ambient-light,
+    .background-orb,
+    .background-orbs,
+    .decorative-orb,
+    .decoration-orb,
+    .glow-orb,
+    .orb,
+    .orbits,
+    .mesh-gradient,
+    .background-mesh,
+    .bg-glow,
+    .bg-orb,
+    .project-orbit,
+    .project-orbits
+) {
+    animation: none !important;
+    pointer-events: none;
+}
+
+/* Fixed background repaint reduction */
+
+html:not(.cv-access-locked),
+html:not(.cv-access-locked) body {
+    background-attachment: scroll !important;
+}
+
+html:not(.cv-access-locked) body::before,
+html:not(.cv-access-locked) body::after {
+    animation: none !important;
+
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+/* Session panel */
+
+html:not(.cv-access-locked) #cv-session {
+    right: 18px;
+    bottom: 18px;
+
+    background: rgba(251, 253, 255, .97) !important;
+
+    border: 1px solid rgba(214, 226, 242, .92);
+
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+
+    box-shadow:
+        0 7px 23px rgba(32, 58, 100, .085),
+        0 1px 3px rgba(32, 58, 100, .04)
+        !important;
+
+    animation-duration: .22s !important;
+}
+
+html:not(.cv-access-locked) #cv-session .cs-status {
+    animation: none !important;
+}
+
+html:not(.cv-access-locked)
+#cv-session .cs-logout {
+    transition:
+        background-color .16s ease,
+        border-color .16s ease,
+        color .16s ease
+        !important;
+}
+
+/* Login screen */
+
+#cv-access .ca-card {
+    background-color: rgba(249, 252, 255, .94);
+
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+
+    box-shadow:
+        0 20px 65px rgba(42, 69, 112, .105),
+        0 3px 10px rgba(42, 69, 112, .035),
+        inset 0 1px 0 rgba(255, 255, 255, .95)
+        !important;
+}
+
+#cv-access .ca-project {
+    background: rgba(255, 255, 255, .075);
+
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+#cv-access .ca-back {
+    background: rgba(255, 255, 255, .8);
+
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+#cv-access .ca-orbit {
+    animation: none !important;
+}
+
+#cv-access .ca-shell {
+    animation-duration: .36s !important;
+}
+
+#cv-access .ca-submit,
+#cv-access .ca-back {
+    transition:
+        transform .18s var(--studio-ease),
+        opacity .18s ease,
+        background-color .18s ease,
+        box-shadow .18s ease
+        !important;
+}
+
+/* Native selection */
+
+html:not(.cv-access-locked) ::selection {
+    background-color: rgba(55, 118, 242, .16);
+}
+
+/* Mobile */
+
+@media (max-width: 900px) {
+    html:not(.cv-access-locked)
+    [data-cv-scroll-surface="panel"] {
+        overscroll-behavior-y: auto;
+    }
+
+    html:not(.cv-access-locked) #cv-session {
+        right: 12px;
+        bottom: max(12px, env(safe-area-inset-bottom));
+    }
+
+    html:not(.cv-access-locked) :is(
+        input,
+        textarea,
+        select
+    ) {
+        scroll-margin-block: 18px;
+    }
+
+    html:not(.cv-access-locked)
+    [data-cv-soft-shadow] {
+        box-shadow:
+            0 3px 12px rgba(28, 53, 92, .05)
+            !important;
+    }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    html:not(.cv-access-locked) :is(
+        button,
+        a,
+        [role="button"]
+    ) {
+        touch-action: manipulation;
+    }
+
+    html:not(.cv-access-locked) :is(
+        button,
+        a,
+        [role="button"]
+    ):hover {
+        transition-duration: .1s !important;
+    }
+
+    #cv-access .ca-hero::before {
+        opacity: .65;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    html,
+    body,
+    body * {
+        scroll-behavior: auto !important;
+    }
+
+    #cv-access *,
+    #cv-session *,
+    html:not(.cv-access-locked)
+    [data-cv-glass] {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
