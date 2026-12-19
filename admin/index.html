@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#eef2f8">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://api.github.com; img-src 'self' data: blob:; frame-src 'self' about:; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>CV Studio — Панель управления</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230d1729'/%3E%3Ctext x='32' y='41' fill='white' font-family='Arial' font-size='25' font-weight='700' text-anchor='middle'%3E%D0%9F%D0%A1%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./admin.css">
+  <script src="./admin.js" defer></script>
+</head>
+<body>
+
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="2"/>
+      <rect x="14" y="3" width="7" height="7" rx="2"/>
+      <rect x="3" y="14" width="7" height="7" rx="2"/>
+      <rect x="14" y="14" width="7" height="7" rx="2"/>
+    </symbol>
+    <symbol id="i-person" viewBox="0 0 24 24">
+      <circle cx="12" cy="7" r="4"/>
+      <path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>
+    </symbol>
+    <symbol id="i-work" viewBox="0 0 24 24">
+      <rect x="3" y="7" width="18" height="14" rx="3"/>
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a20 20 0 0 0 18 0M12 12v3"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24">
+      <path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M3 12h18M12 3c5 4 5 14 0 18-5-4-5-14 0-18Z"/>
+    </symbol>
+    <symbol id="i-edu" viewBox="0 0 24 24">
+      <path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5.5c3 3 9 3 12 0V11m4-2v7"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="3"/>
+      <path d="m4 7 8 6 8-6"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="6.5"/>
+      <path d="m16 16 5 5"/>
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24">
+      <path d="M14 3h7v7M21 3 11 13M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24">
+      <path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3v13m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+    </symbol>
+    <symbol id="i-desktop" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="13" rx="2"/>
+      <path d="M12 17v4m-5 0h10"/>
+    </symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24">
+      <rect x="6" y="2" width="12" height="20" rx="3"/>
+      <path d="M11 18h2"/>
+    </symbol>
+    <symbol id="i-tablet" viewBox="0 0 24 24">
+      <rect x="4" y="2" width="16" height="20" rx="3"/>
+      <path d="M11 18h2"/>
+    </symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24">
+      <path d="M9 4 3 10l6 6M3 10h11a7 7 0 0 1 7 7v2"/>
+    </symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24">
+      <path d="m15 4 6 6-6 6m6-6H10a7 7 0 0 0-7 7v2"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M20 5v5h-5M4 19v-5h5M5 9a8 8 0 0 1 14-3l1 4M4 14l1 4a8 8 0 0 0 14-3"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="m9 5 7 7-7 7"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="4" y="10" width="16" height="11" rx="3"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 17h16"/>
+      <circle cx="9" cy="7" r="3"/>
+      <circle cx="15" cy="17" r="3"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24">
+      <path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15l-1 5Z"/>
+    </symbol>
+    <symbol id="i-history" viewBox="0 0 24 24">
+      <path d="M3 12a9 9 0 1 0 2-6L3 9M3 4v5h5M12 7v5l4 2"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v5m0-9v.1"/>
+    </symbol>
+  </svg>
+
+  <div class="ambient"></div>
+
+  <header class="topbar">
+    <div class="brand-group">
+      <button class="icon-button mobile-menu" id="menuButton" type="button" aria-label="Открыть меню">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+      <div class="logo">ПС</div>
+      <div class="brand-text">
+        <strong>CV Studio</strong>
+        <span>Павел Сайганов</span>
+      </div>
+      <span class="version">1.0</span>
+    </div>
+
+    <div class="top-status" id="topStatus" role="status" aria-live="polite">
+      <span class="dot"></span>
+      <span id="statusText">Загрузка документа</span>
+    </div>
+
+    <div class="top-actions">
+      <button class="icon-button" id="undoButton" type="button" title="Отменить (Ctrl+Z)" aria-label="Отменить" disabled>
+        <svg class="icon"><use href="#i-undo"/></svg>
+      </button>
+
+      <button class="icon-button" id="redoButton" type="button" title="Повторить (Ctrl+Shift+Z)" aria-label="Повторить" disabled>
+        <svg class="icon"><use href="#i-redo"/></svg>
+      </button>
+
+      <span class="divider"></span>
+
+      <a class="button secondary open-site" href="../" target="_blank" rel="noopener noreferrer">
+        <svg class="icon"><use href="#i-external"/></svg>
+        <span>Открыть сайт</span>
+      </a>
+
+      <button class="button primary" id="publishButton" type="button" disabled>
+        <svg class="icon"><use href="#i-upload"/></svg>
+        <span>Опубликовать</span>
+        <span class="count" id="changeCount" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar glass" id="sidebar">
+      <div class="sidebar-head">
+        <div class="eyebrow">Рабочее пространство</div>
+        <button class="icon-button close-menu" id="closeMenu" type="button" aria-label="Закрыть меню">
+          <svg class="icon"><use href="#i-x"/></svg>
+        </button>
+      </div>
+
+      <div class="project-card">
+        <div class="project-orbit"></div>
+        <div class="project-label">
+          <span class="project-dot"></span>
+          GITHUB PAGES
+        </div>
+        <strong id="projectName">cv.ru</strong>
+        <span id="branchName">main</span>
+      </div>
+
+      <div class="eyebrow nav-label">Содержание</div>
+      <nav class="section-nav" id="sectionNav" aria-label="Разделы резюме"></nav>
+
+      <div class="sidebar-bottom">
+        <div class="eyebrow nav-label">Управление</div>
+
+        <button class="nav-item" id="downloadButton" type="button" disabled>
+          <svg class="icon"><use href="#i-download"/></svg>
+          <span>Скачать HTML</span>
+        </button>
+
+        <button class="nav-item" id="refreshButton" type="button">
+          <svg class="icon"><use href="#i-refresh"/></svg>
+          <span>Обновить данные</span>
+        </button>
+
+        <a class="nav-item" id="historyLink" href="#" target="_blank" rel="noopener noreferrer">
+          <svg class="icon"><use href="#i-history"/></svg>
+          <span>История версий</span>
+          <svg class="icon tiny end-icon"><use href="#i-external"/></svg>
+        </a>
+
+        <button class="nav-item" id="helpButton" type="button">
+          <svg class="icon"><use href="#i-info"/></svg>
+          <span>Как опубликовать</span>
+        </button>
+
+        <div class="sidebar-footer">
+          <svg class="icon tiny"><use href="#i-lock"/></svg>
+          <span>Публикация через GitHub</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="mobile-overlay" id="mobileOverlay" hidden></div>
+
+    <div class="mobile-tabs">
+      <button class="selected" id="showEditor" type="button">
+        <svg class="icon"><use href="#i-edit"/></svg>
+        Редактор
+      </button>
+      <button id="showPreview" type="button">
+        <svg class="icon"><use href="#i-eye"/></svg>
+        Просмотр
+      </button>
+    </div>
+
+    <section class="editor glass" id="editorPanel">
+      <div class="editor-header">
+        <div class="editor-heading">
+          <div>
+            <div class="eyebrow">Редактор</div>
+            <h1 id="editorTitle">Содержание</h1>
+          </div>
+          <span class="field-count" id="fieldCount">—</span>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="icon"><use href="#i-search"/></svg>
+          <input id="search" type="search" placeholder="Поиск по всему резюме" autocomplete="off" aria-label="Поиск по резюме">
+          <kbd>⌘ K</kbd>
+        </div>
+      </div>
+
+      <div id="draftBanner" class="draft-banner" hidden>
+        <div>
+          <strong id="draftTitle">Найден черновик</strong>
+          <p id="draftDescription"></p>
+        </div>
+        <div class="draft-actions">
+          <button class="text-button" id="restoreDraft" type="button">Восстановить</button>
+          <button class="text-button muted" id="discardDraft" type="button">Удалить</button>
+        </div>
+      </div>
+
+      <div class="editor-body" id="editorBody">
+        <div class="loading">
+          <div class="spinner"></div>
+          <strong>Загружаем резюме</strong>
+          <p>Получаем актуальную версию из GitHub.</p>
+        </div>
+      </div>
+
+      <div class="editor-footer">
+        <span id="saveStatus">Ожидание загрузки</span>
+        <button class="text-button danger" id="resetButton" type="button" disabled>Сбросить</button>
+      </div>
+    </section>
+
+    <section class="preview glass" id="previewPanel">
+      <div class="preview-toolbar">
+        <div class="preview-title">
+          <span class="live-dot"></span>
+          <strong>Предпросмотр</strong>
+        </div>
+
+        <div class="device-switch" role="group" aria-label="Размер экрана">
+          <button class="selected" type="button" data-width="1440" title="Компьютер" aria-label="Компьютер" aria-pressed="true">
+            <svg class="icon"><use href="#i-desktop"/></svg>
+          </button>
+          <button type="button" data-width="820" title="Планшет" aria-label="Планшет" aria-pressed="false">
+            <svg class="icon"><use href="#i-tablet"/></svg>
+          </button>
+          <button type="button" data-width="390" title="Смартфон" aria-label="Смартфон" aria-pressed="false">
+            <svg class="icon"><use href="#i-mobile"/></svg>
+          </button>
+        </div>
+
+        <button class="icon-button" id="expandPreview" type="button" title="Развернуть предпросмотр" aria-label="Развернуть предпросмотр">
+          <svg class="icon"><use href="#i-external"/></svg>
+        </button>
+      </div>
+
+      <div class="preview-stage" id="previewStage">
+        <div class="preview-device" id="previewDevice">
+          <iframe id="previewFrame" title="Предпросмотр резюме" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+        </div>
+      </div>
+
+      <div class="preview-footer">
+        <span>
+          <svg class="icon tiny"><use href="#i-edit"/></svg>
+          Нажмите на текст для редактирования
+        </span>
+        <span id="previewScale">1440 px</span>
+      </div>
+    </section>
+  </div>
+
+  <dialog class="modal" id="publishDialog">
+    <div class="modal-header">
+      <div class="modal-icon">
+        <svg class="icon"><use href="#i-upload"/></svg>
+      </div>
+      <button class="icon-button" data-close="publishDialog" type="button" aria-label="Закрыть">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <h2>Опубликовать изменения</h2>
+    <p class="modal-description">Новая версия резюме будет сохранена в репозитории. После сборки GitHub Pages изменения появятся на сайте.</p>
+
+    <div class="publish-summary">
+      <div>
+        <span>Репозиторий</span>
+        <strong id="publishRepo"></strong>
+      </div>
+      <div>
+        <span>Изменено полей</span>
+        <strong id="publishCount">0</strong>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="commitMessage">Описание изменений</label>
+      <input id="commitMessage" type="text" maxlength="180" value="Обновление резюме через CV Studio">
+    </div>
+
+    <div class="form-field">
+      <div class="label-row">
+        <label for="githubToken">GitHub Personal Access Token</label>
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Создать токен ↗</a>
+      </div>
+      <input id="githubToken" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="github_pat_…" data-1p-ignore data-lpignore="true">
+      <p class="input-note">Fine-grained token → только этот репозиторий → Contents: Read and write.</p>
+    </div>
+
+    <div class="security-note">
+      <svg class="icon"><use href="#i-lock"/></svg>
+      <p>Токен отправляется только в GitHub API. Панель не сохраняет его в браузере или репозитории. Не вводите токен на чужих или недоверенных сайтах.</p>
+    </div>
+
+    <div class="dialog-error" id="publishError" role="alert" hidden></div>
+
+    <div class="modal-actions">
+      <button class="button secondary" data-close="publishDialog" type="button">Отмена</button>
+      <button class="button primary" id="confirmPublish" type="button">
+        <svg class="icon"><use href="#i-upload"/></svg>
+        <span>Опубликовать</span>
+      </button>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="helpDialog">
+    <div class="modal-header">
+      <div class="modal-icon">
+        <svg class="icon"><use href="#i-lock"/></svg>
+      </div>
+      <button class="icon-button" data-close="helpDialog" type="button" aria-label="Закрыть">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <h2>Настройка публикации</h2>
+    <p class="modal-description">GitHub Pages — статический хостинг. Редактор доступен по публичному адресу, но публиковать изменения могут только пользователи с правом записи в репозиторий.</p>
+
+    <ol class="guide">
+      <li>
+        <span>1</span>
+        <div>
+          <strong>Создайте Fine-grained token</strong>
+          <p>Откройте настройки GitHub и укажите название, например CV Studio. Выберите ограниченный срок действия.</p>
+        </div>
+      </li>
+      <li>
+        <span>2</span>
+        <div>
+          <strong>Ограничьте доступ</strong>
+          <p>В разделе Repository access выберите Only select repositories и укажите <b id="helpRepo"></b>.</p>
+        </div>
+      </li>
+      <li>
+        <span>3</span>
+        <div>
+          <strong>Настройте разрешения</strong>
+          <p>Repository permissions → Contents → Read and write. Дополнительные разрешения панели не нужны.</p>
+        </div>
+      </li>
+      <li>
+        <span>4</span>
+        <div>
+          <strong>Сохраните токен в менеджере паролей</strong>
+          <p>Вводите его непосредственно перед публикацией. Не добавляйте токен в файлы сайта.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="security-note">
+      <svg class="icon"><use href="#i-info"/></svg>
+      <p>Черновики хранятся локально в текущем браузере. Каждая публикация создаёт отдельный Git-коммит. Предыдущие версии доступны в истории репозитория.</p>
+    </div>
+
+    <div class="modal-actions">
+      <button class="button secondary" data-close="helpDialog" type="button">Закрыть</button>
+      <a class="button primary" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">
+        Создать токен
+        <svg class="icon"><use href="#i-external"/></svg>
+      </a>
+    </div>
+  </dialog>
+
+  <dialog class="modal small-modal" id="confirmDialog">
+    <div class="modal-header">
+      <div class="modal-icon">
+        <svg class="icon"><use href="#i-info"/></svg>
+      </div>
+      <button class="icon-button" data-close="confirmDialog" type="button" aria-label="Закрыть">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <h2 id="confirmTitle">Подтвердите действие</h2>
+    <p class="modal-description" id="confirmText"></p>
+    <div class="modal-actions">
+      <button class="button secondary" data-close="confirmDialog" type="button">Отмена</button>
+      <button class="button primary" id="confirmAction" type="button">Подтвердить</button>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+</body>
+</html>
