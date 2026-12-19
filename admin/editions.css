@@ -1,0 +1,419 @@
+/* CV Studio 2.2.0 — Independent Editions */
+
+#cve-panel,
+#cve-panel * {
+    box-sizing: border-box;
+}
+
+#cve-panel {
+    --cve-ink: #152136;
+    --cve-muted: #687993;
+    --cve-blue: #2158ba;
+    --cve-line: rgba(56, 82, 124, .12);
+
+    position: fixed;
+    z-index: 2147482000;
+
+    top: max(16px, env(safe-area-inset-top));
+    right: max(18px, env(safe-area-inset-right));
+
+    width: min(356px, calc(100vw - 28px));
+
+    color: var(--cve-ink);
+
+    font-family:
+        "Inter",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    font-size: 13px;
+    line-height: 1.45;
+    letter-spacing: -.013em;
+
+    text-align: left;
+
+    isolation: isolate;
+}
+
+#cve-panel[hidden] {
+    display: none !important;
+}
+
+#cve-panel .cve-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    width: max-content;
+    max-width: 100%;
+
+    min-height: 43px;
+
+    margin-left: auto;
+    padding: 8px 13px 8px 9px;
+
+    color: var(--cve-ink);
+    background: rgba(251, 252, 254, .98);
+
+    border: 1px solid rgba(112, 139, 180, .22);
+    border-radius: 15px;
+
+    box-shadow:
+        0 3px 9px rgba(27, 44, 71, .035),
+        0 8px 25px rgba(27, 44, 71, .07);
+
+    cursor: pointer;
+
+    font: inherit;
+    font-weight: 600;
+
+    transition:
+        background-color .18s ease,
+        border-color .18s ease;
+}
+
+#cve-panel .cve-trigger:hover {
+    background: #fff;
+    border-color: rgba(52, 99, 179, .33);
+}
+
+#cve-panel .cve-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-width: 34px;
+    height: 28px;
+
+    padding: 0 8px;
+
+    color: #2456a7;
+    background: #eaf1ff;
+
+    border: 1px solid rgba(72, 119, 198, .1);
+    border-radius: 9px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .015em;
+}
+
+#cve-panel .cve-active-file {
+    color: #66768e;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+#cve-panel .cve-trigger-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#cve-panel .cve-chevron {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+
+    color: #6c7c95;
+
+    transition: transform .2s ease;
+}
+
+#cve-panel[data-open="true"] .cve-chevron {
+    transform: rotate(180deg);
+}
+
+#cve-panel .cve-menu {
+    position: absolute;
+    top: calc(100% + 9px);
+    right: 0;
+
+    width: 100%;
+
+    padding: 10px;
+
+    background: #fbfcfe;
+
+    border: 1px solid rgba(94, 124, 171, .2);
+    border-radius: 23px;
+
+    box-shadow:
+        0 10px 28px rgba(20, 40, 75, .07),
+        0 24px 65px rgba(20, 40, 75, .105);
+}
+
+#cve-panel .cve-menu[hidden] {
+    display: none !important;
+}
+
+#cve-panel .cve-heading {
+    padding: 10px 11px 13px;
+}
+
+#cve-panel .cve-title {
+    margin: 0 0 4px;
+    color: #152136;
+
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -.035em;
+}
+
+#cve-panel .cve-subtitle {
+    margin: 0;
+
+    color: var(--cve-muted);
+    font-size: 12px;
+    font-weight: 450;
+    line-height: 1.55;
+}
+
+#cve-panel .cve-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#cve-panel .cve-option {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+
+    min-height: 64px;
+
+    padding: 11px;
+
+    color: var(--cve-ink);
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 15px;
+
+    text-decoration: none;
+    text-align: left;
+
+    font: inherit;
+    cursor: pointer;
+
+    transition:
+        background-color .16s ease,
+        border-color .16s ease;
+}
+
+#cve-panel .cve-option:hover {
+    background: #f0f4fa;
+}
+
+#cve-panel .cve-option[aria-current="page"] {
+    background: #eaf1ff;
+    border-color: rgba(65, 114, 196, .13);
+}
+
+#cve-panel .cve-option[aria-current="page"] .cve-code {
+    color: #fff;
+    background: #2459b5;
+    border-color: #2459b5;
+}
+
+#cve-panel .cve-option-name {
+    display: block;
+
+    color: #1a283d;
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -.018em;
+}
+
+#cve-panel .cve-option-file {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #71819a;
+
+    font-family:
+        "SFMono-Regular",
+        Consolas,
+        monospace;
+
+    font-size: 11px;
+    font-weight: 400;
+}
+
+#cve-panel .cve-check {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 23px;
+    height: 23px;
+
+    color: #2459b5;
+    background: rgba(255, 255, 255, .9);
+
+    border-radius: 50%;
+
+    font-size: 14px;
+    font-weight: 650;
+}
+
+#cve-panel .cve-notice {
+    padding: 13px 11px 5px;
+    margin: 9px 0 0;
+
+    border-top: 1px solid var(--cve-line);
+
+    color: #667892;
+
+    font-size: 11.5px;
+    line-height: 1.6;
+}
+
+#cve-panel .cve-preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin: 6px 0 0;
+    padding: 10px 11px;
+
+    border-radius: 12px;
+
+    color: #285cb6;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: background-color .16s ease;
+}
+
+#cve-panel .cve-preview:hover {
+    background: #edf3ff;
+}
+
+#cve-panel a:focus-visible,
+#cve-panel button:focus-visible {
+    outline: 3px solid #649bf4;
+    outline-offset: 3px;
+}
+
+#cve-session-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 34px;
+
+    padding: 6px 11px;
+
+    background: #eaf1ff;
+    color: #2355a8;
+
+    border: 1px solid rgba(69, 118, 197, .16);
+    border-radius: 11px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#cve-session-trigger:hover {
+    background: #dfeaff;
+}
+
+#cve-session-trigger:focus-visible {
+    outline: 3px solid #649bf4;
+    outline-offset: 3px;
+}
+
+#cv-session .cve-original-selector {
+    display: none !important;
+}
+
+#cve-panel.cve-authenticated {
+    top: auto;
+    bottom: var(--cve-session-bottom, 85px);
+}
+
+#cve-panel.cve-authenticated .cve-menu {
+    top: auto;
+    bottom: 0;
+
+    max-height: calc(100dvh - 115px);
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+}
+
+#cve-panel.cve-authenticated .cve-trigger {
+    display: none;
+}
+
+#cve-panel.cve-authenticated[data-open="false"] {
+    pointer-events: none;
+}
+
+@media (max-width: 650px) {
+    #cve-panel {
+        top: max(12px, env(safe-area-inset-top));
+        right: 14px;
+    }
+
+    #cve-panel .cve-trigger {
+        min-height: 39px;
+        padding: 6px 10px 6px 7px;
+        border-radius: 13px;
+        font-size: 12px;
+    }
+
+    #cve-panel .cve-active-file {
+        display: none;
+    }
+
+    #cve-panel .cve-menu {
+        border-radius: 20px;
+    }
+
+    #cve-panel .cve-option {
+        min-height: 59px;
+    }
+
+    #cve-session-trigger {
+        min-height: 32px;
+        padding: 6px 9px;
+        font-size: 11.5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #cve-panel *,
+    #cve-session-trigger {
+        transition: none !important;
+    }
+}
+
+@media print {
+    #cve-panel,
+    #cve-session-trigger {
+        display: none !important;
+    }
+}
